@@ -219,6 +219,6 @@ Este projeto demonstra na prática:
 
 ---
 
-## 👨‍💻 Autor
+## 👨‍💻 Autor: Luana Zenha
 
 Desenvolvido para fins educacionais, demonstrando a aplicação de padrões de projeto em um sistema funcional.
