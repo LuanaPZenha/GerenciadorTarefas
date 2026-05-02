@@ -1,0 +1,94 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>NexusTask - Gerenciador de Tarefas</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.3/font/bootstrap-icons.min.css">
+    <link rel="stylesheet" href="/static/css/style.css">
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@400;500;600;700&family=Rajdhani:wght@400;500;600;700&display=swap" rel="stylesheet">
+</head>
+<body class="bg-dark">
+    <div class="container py-5">
+        <div class="row justify-content-center">
+            <div class="col-lg-8">
+                <div class="futuristic-card">
+                    <div class="futuristic-header">
+                        <h1 class="title">⚡ NEXUSTASK</h1>
+                        <p class="subtitle">Gerenciador Inteligente de Tarefas</p>
+                    </div>
+                    <div class="card-body">
+                        <form id="taskForm" class="mb-4">
+                            <div class="row g-3">
+                                <div class="col-md-6">
+                                    <label for="title" class="form-label neon-label">Título</label>
+                                    <input type="text" class="form-control neon-input" id="title" required placeholder="Digite o título da tarefa">
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="priority" class="form-label neon-label">Prioridade</label>
+                                    <select class="form-select neon-select" id="priority">
+                                        <option value="low">🔵 Baixa</option>
+                                        <option value="medium" selected>🟡 Média</option>
+                                        <option value="high">🔴 Alta</option>
+                                    </select>
+                                </div>
+                                <div class="col-md-3">
+                                    <label for="category" class="form-label neon-label">Categoria</label>
+                                    <input type="text" class="form-control neon-input" id="category" placeholder="Geral">
+                                </div>
+                                <div class="col-12">
+                                    <label for="description" class="form-label neon-label">Descrição</label>
+                                    <textarea class="form-control neon-input" id="description" rows="2" placeholder="Descrição da tarefa (opcional)"></textarea>
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="startDate" class="form-label neon-label">Data de Início</label>
+                                    <input type="date" class="form-control neon-input" id="startDate">
+                                </div>
+                                <div class="col-md-6">
+                                    <label for="endDate" class="form-label neon-label">Data de Fim</label>
+                                    <input type="date" class="form-control neon-input" id="endDate">
+                                </div>
+                                <div class="col-12">
+                                    <button type="submit" class="btn neon-btn">✨ CRIAR TAREFA</button>
+                                </div>
+                            </div>
+                        </form>
+                        
+                        <div class="mb-3 d-flex gap-2 flex-wrap">
+                            <span class="neon-label">Ordenar por:</span>
+                            <button class="btn neon-sort-btn sort-btn" data-sort="priority">Prioridade</button>
+                            <button class="btn neon-sort-btn sort-btn" data-sort="date">Data</button>
+                            <button class="btn neon-sort-btn sort-btn" data-sort="category">Categoria</button>
+                        </div>
+                        
+                        <div id="taskList" class="task-list"></div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- Custom Delete Confirmation Modal -->
+    <div class="modal-overlay" id="deleteModal">
+        <div class="modal-content">
+            <div class="modal-header">
+                <h3 class="modal-title">⚠️ ATENÇÃO</h3>
+            </div>
+            <div class="modal-body">
+                <p class="modal-message">Tem certeza que deseja excluir esta tarefa?</p>
+                <p class="modal-subtitle">Esta ação não pode ser desfeita.</p>
+            </div>
+            <div class="modal-footer">
+                <button class="btn modal-btn modal-btn-cancel" id="cancelDeleteBtn">Cancelar</button>
+                <button class="btn modal-btn modal-btn-confirm" id="confirmDeleteBtn">Excluir</button>
+            </div>
+        </div>
+    </div>
+
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.2/dist/js/bootstrap.bundle.min.js"></script>
+    <script src="/static/js/app.js"></script>
+</body>
+</html>
